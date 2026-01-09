@@ -1,26 +1,30 @@
-import { IsNotEmpty, IsNumber, IsString, IsUrl, Max, Min, IsOptional } from 'class-validator';
+import { IsNotEmpty, IsString, IsNumber, Min, IsOptional, IsArray } from 'class-validator';
 
 export class CreateProductDto {
-  
-  @IsString()
   @IsNotEmpty()
+  @IsString()
   name: string;
 
+  @IsNotEmpty()
   @IsNumber()
   @Min(0)
-  @Max(1000000)
   price: number;
 
-  @IsString()
-  @IsNotEmpty()
-  description: string;
-
-  //  1. เพิ่มตรงนี้: อนุญาตให้รับ category ได้
-  @IsString()
-  @IsOptional() // ไม่บังคับ (ถ้าไม่ใส่ เดี๋ยวไปตั้ง Default ให้)
-  category: string;
-
-  @IsString()
   @IsOptional()
-  image: string;
+  @IsString()
+  description?: string;
+
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @IsOptional()
+  @IsString()
+  image?: string;
+
+  // ✅ Assignment 1: ตรวจสอบว่าเป็น Array และข้างในเป็น String
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  colors?: string[];
 }
